@@ -126,6 +126,61 @@ footer b{color:var(--ink)}
   .bar{background:#1B2A44}
   .privacy{background:#0F1B2E;border-color:#22304A;color:#B9C7DA}
 }
+/* ===== Datrix polish ===== */
+:root{--brand2:#4C9BFF;--shadow:0 1px 2px rgba(11,18,32,.05),0 8px 24px -8px rgba(11,18,32,.14);--ring:0 0 0 4px rgba(27,107,255,.18)}
+body{font-family:"Noto Sans Arabic","Segoe UI",-apple-system,BlinkMacSystemFont,Tahoma,Arial,sans-serif;background:var(--bg)}
+header.top{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% -10%,#1B4FB8 0%,rgba(27,79,184,0) 55%),radial-gradient(90% 70% at 0% 110%,#12306B 0%,rgba(18,48,107,0) 60%),#0B1220;padding:calc(16px + env(safe-area-inset-top)) 0 64px;margin-bottom:0;border-radius:0 0 28px 28px}
+header.top::before{content:"";position:absolute;inset-inline-start:-60px;top:70px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(76,155,255,.22);box-shadow:0 0 0 36px rgba(76,155,255,.05),0 0 0 76px rgba(76,155,255,.03)}
+header.top .wrap{position:relative}
+.logo{width:40px;height:40px;flex-basis:40px;border-radius:12px;background:linear-gradient(145deg,#1E3358,#122038);border:1px solid #2A416B;box-shadow:0 4px 14px rgba(27,107,255,.3)}
+.logo svg{width:24px;height:24px}
+.bname{font-size:21px}
+.bname small{letter-spacing:2px;font-size:10px;color:#7FA6DB}
+h1{font-size:27px;line-height:1.35;margin:26px 0 10px;letter-spacing:0;background:linear-gradient(180deg,#fff,#CFE0FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:15px;color:#B9C9E2;max-width:34ch}
+.langbtn{border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+main.wrap{margin-top:-44px;position:relative}
+.card{border-radius:20px;padding:18px;box-shadow:var(--shadow);border-color:transparent}
+label.lbl{font-size:14px;color:var(--ink)}
+textarea{border-radius:14px;border:1.5px solid var(--line);min-height:160px;transition:border-color .15s,box-shadow .15s}
+textarea:focus,select:focus{border-color:var(--brand);box-shadow:var(--ring);outline:none}
+button{transition:transform .12s,box-shadow .15s,background .15s}
+button:active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.primary{background:linear-gradient(135deg,#2B7BFF,#1257E0);box-shadow:0 8px 20px -6px rgba(27,107,255,.55);border-radius:14px;min-height:52px;font-size:17px}
+.primary:active{background:linear-gradient(135deg,#1257E0,#0A3FA8)}
+.ghost{border-radius:12px;font-size:14px;font-weight:600;background:#F6F8FC}
+.privacy{border-radius:14px;background:linear-gradient(180deg,#F1F6FF,#EAF2FF)}
+.verdict{border-radius:20px;padding:18px;box-shadow:var(--shadow);border-width:1px}
+.gauge{flex-basis:76px;width:76px;height:76px;border-width:6px;box-shadow:inset 0 0 0 4px #fff}
+.gauge b{font-size:24px;font-weight:800}
+.gauge span{bottom:15px;font-size:10px}
+.vtext h2{font-size:19px}
+.badge{font-size:11.5px}
+h3.sec{font-size:16px;margin:26px 2px 12px}
+h3.sec .n{background:var(--brand);padding:2px 9px}
+.flag{border-left:0;border-inline-start:5px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,18,32,.04);padding:14px 16px}
+.flag.sev-high{border-inline-start-color:var(--red)}
+.flag.sev-med{border-inline-start-color:#E08A00}
+.flag.sev-low{border-inline-start-color:#7C8BA1}
+.flag .ft{font-size:15.5px}
+.flag .w{background:#F0F3F8;border-radius:999px;padding:1px 8px}
+.flag .why{font-size:14px;line-height:1.7;color:#334055}
+.lnk,.todo,.note,details.expl{border-radius:14px}
+.lnk{padding:14px 16px}
+.todo .it{padding:12px 14px;font-size:14.5px}
+.todo .it .mk{background:linear-gradient(135deg,#2B7BFF,#1257E0);border-radius:50%;width:24px;height:24px;flex-basis:24px}
+.note{border-style:solid;border-color:#F0DCAE;background:#FFFBF0;color:#5E4B1A}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-color-scheme:dark){
+ .card{border-color:#1B2A44;box-shadow:none}
+ .ghost{background:#131F33}
+ .gauge{background:#0F1A2D;box-shadow:inset 0 0 0 4px #0F1A2D}
+ .flag .why{color:#B9C7DA}.flag .w{background:#1B2A44}
+ .note{background:#2A2210;border-color:#5A4A1C;color:#E8D9A8}
+ .privacy{background:#0F1B2E}
+}
 </style>
 </head>
 <body>
