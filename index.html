@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاشف · افحص أي رسالة أو عرض قبل ما تتصرف</title>
+<meta name="description" content="كاشف من Datrix: الزق أي رسالة أو عرض مشبوه، واعرف علامات النصب فيه وليه مهمة، واعمل إيه بعد كده. الفحص بيحصل على موبايلك.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Cpath d='M20 16h12c10 0 16 6 16 16s-6 16-16 16H20V16zm8 7v18h4c6 0 9-3 9-9s-3-9-9-9h-4z' fill='%234C9BFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F5F7FB; --card:#FFFFFF; --ink:#0B1220; --muted:#5A6577; --line:#E3E8F0;
+  --brand:#1B6BFF; --brand-ink:#0A3FA8; --dark:#0B1220;
+  --red:#D62F3C; --amber:#B26A00; --green:#0E7A46;
+  --red-bg:#FDECEE; --amber-bg:#FFF6E5; --green-bg:#EAF7F0;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header.top{background:var(--dark);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 18px;margin-bottom:18px}
+.top .wrap{padding-bottom:0}
+.brandrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#16233A;display:grid;place-items:center}
+.logo svg{width:22px;height:22px;display:block}
+.bname{font-weight:800;font-size:19px;letter-spacing:-.2px}
+.bname small{display:block;font-weight:500;font-size:11px;color:#8FA3BF;letter-spacing:.4px}
+h1{font-size:22px;line-height:1.4;margin:14px 0 6px;font-weight:800;letter-spacing:-.3px}
+.sub{color:#B9C7DA;font-size:14px;margin:0}
+.langbtn{background:#16233A;color:#DCE6F5;border:1px solid #26364F;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px}
+.langbtn:active{background:#1E2E48}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+label.lbl{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+textarea{
+  width:100%;min-height:150px;resize:vertical;padding:12px;border:1.5px solid var(--line);
+  border-radius:12px;font-family:inherit;font-size:16px;line-height:1.6;background:#FBFCFE;color:var(--ink);
+}
+textarea:focus{outline:none;border-color:var(--brand);background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font-family:inherit;font-size:15px;font-weight:700;border-radius:12px;border:1.5px solid transparent;padding:12px 16px;cursor:pointer;min-height:46px}
+.primary{background:var(--brand);color:#fff;flex:1 1 100%;font-size:16px}
+.primary:active{background:var(--brand-ink)}
+.primary:disabled{opacity:.6}
+.ghost{background:#fff;border-color:var(--line);color:var(--ink);flex:1 1 auto}
+.ghost:active{background:#F0F3F8}
+select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#FBFCFE;color:var(--ink);min-height:46px}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.privacy{display:flex;gap:8px;align-items:flex-start;background:#EFF5FF;border:1px solid #D6E4FF;border-radius:12px;padding:10px 12px;font-size:13px;color:#243A5E;margin-top:12px}
+.privacy svg{flex:0 0 16px;margin-top:2px}
+
+/* result */
+#result{display:none}
+#result.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.verdict{border-radius:var(--radius);padding:16px;border:1.5px solid var(--line);background:#fff}
+.verdict.lvl-veryHigh{background:var(--red-bg);border-color:#F3C3C8}
+.verdict.lvl-high{background:#FFF0EE;border-color:#F6CDC6}
+.verdict.lvl-medium{background:var(--amber-bg);border-color:#F0DCAE}
+.verdict.lvl-low{background:var(--green-bg);border-color:#BFE4D2}
+.vtop{display:flex;align-items:center;gap:12px}
+.gauge{flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid var(--line);position:relative}
+.gauge b{font-size:18px;line-height:1}
+.gauge span{position:absolute;bottom:12px;font-size:9px;color:var(--muted)}
+.vtext h2{font-size:17px;margin:0 0 4px;line-height:1.35}
+.vtext p{margin:0;font-size:13.5px;color:#3A4658}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:6px;letter-spacing:.2px}
+.lvl-veryHigh .badge{background:#F7D2D6;color:#8A1520}
+.lvl-high .badge{background:#FADCD6;color:#8A2E15}
+.lvl-medium .badge{background:#F6E3B8;color:#6B4400}
+.lvl-low .badge{background:#CBEBD9;color:#0B5A34}
+
+h3.sec{font-size:15px;margin:22px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+h3.sec .n{background:var(--ink);color:#fff;font-size:11px;border-radius:999px;padding:1px 8px}
+.flag{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.flag.sev-high{border-left-color:var(--red)}
+.flag.sev-med{border-left-color:#E08A00}
+.flag.sev-low{border-left-color:#7C8BA1}
+.flag .ft{font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.flag .w{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.flag .why{font-size:13.5px;color:#3A4658;margin:6px 0 0}
+.flag .ev{font-size:12px;color:#5A6577;background:#F4F6FA;border-radius:8px;padding:6px 9px;margin-top:8px;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left}
+.lnk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.lnk .h{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left;font-size:12.5px;word-break:break-all;color:#1B2A44;font-weight:700}
+.lnk .meta{font-size:12.5px;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#F0F3F8;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;color:#3A4658}
+.pill.bad{background:var(--red-bg);color:#8A1520}
+.pill.good{background:var(--green-bg);color:#0B5A34}
+.todo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 4px}
+.todo .it{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #F0F3F8;font-size:14px}
+.todo .it:last-child{border-bottom:0}
+.todo .it .mk{flex:0 0 22px;width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px}
+.note{font-size:12.5px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:14px}
+details.expl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:13.5px}
+details.expl summary{cursor:pointer;font-weight:700;font-size:14px}
+details.expl p{margin:10px 0 0;color:#3A4658}
+.bar{height:8px;background:#E7ECF4;border-radius:999px;overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .5s ease}
+.prog{font-size:13px;color:var(--muted);margin-top:10px;display:none}
+.prog.show{display:block}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;line-height:1.7}
+footer b{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0B1220;--card:#111B2E;--ink:#EAF0FA;--muted:#93A3BA;--line:#22304A}
+  body{background:var(--bg)}
+  textarea,select{background:#0E1728;color:var(--ink)}
+  .ghost{background:#131F33;color:var(--ink)}
+  .verdict{background:#131F33}
+  .verdict.lvl-veryHigh{background:#2A1116;border-color:#5A2028}
+  .verdict.lvl-high{background:#2A1512;border-color:#5A2A20}
+  .verdict.lvl-medium{background:#2A2210;border-color:#5A4A1C}
+  .verdict.lvl-low{background:#0F2419;border-color:#1E4A33}
+  .vtext p,.flag .why,details.expl p{color:#B9C7DA}
+  .flag,.lnk,.todo,.note,details.expl{background:#131F33}
+  .flag .ev{background:#0E1728;color:#93A3BA}
+  .lnk .h{color:#DCE6F5}
+  .pill{background:#1B2A44;color:#B9C7DA}
+  .todo .it{border-bottom-color:#1B2A44}
+  .bar{background:#1B2A44}
+  .privacy{background:#0F1B2E;border-color:#22304A;color:#B9C7DA}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M20 16h12c10 0 16 6 16 16s-6 16-16 16H20V16zm8 7v18h4c6 0 9-3 9-9s-3-9-9-9h-4z" fill="#4C9BFF"/></svg>
+        </span>
+        <span class="bname"><span id="brandName">كاشف</span><small>DATRIX</small></span>
+      </div>
+      <button class="langbtn" id="langBtn" type="button">EN</button>
+    </div>
+    <h1 id="h1">افحص أي رسالة أو عرض قبل ما تتصرف</h1>
+    <p class="sub" id="sub">الصق الرسالة اللي وصلتك، واعرف علامات النصب فيها وليه مهمة، واعمل إيه بعد كده.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="inputCard">
+    <label class="lbl" for="msg" id="lblMsg">الرسالة أو العرض</label>
+    <textarea id="msg" placeholder="الزق هنا نص الرسالة زي ما وصلتك بالظبط…" autocomplete="off" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="primary" id="go" type="button">افحص الرسالة</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="example" type="button">جرّب مثال</button>
+      <button class="ghost" id="shot" type="button">من صورة (سكرين شوت)</button>
+      <button class="ghost" id="clear" type="button">مسح</button>
+    </div>
+    <input type="file" id="file" accept="image/*" class="sr">
+    <p class="prog" id="prog"></p>
+    <label class="lbl" for="channel" style="margin-top:14px" id="lblCh">وصلتك منين؟ (اختياري)</label>
+    <select id="channel">
+      <option value="" data-ar="مش مهم" data-en="Not important">مش مهم</option>
+      <option value="whatsapp" data-ar="واتساب" data-en="WhatsApp">واتساب</option>
+      <option value="sms" data-ar="رسالة قصيرة SMS" data-en="SMS">رسالة قصيرة SMS</option>
+      <option value="email" data-ar="إيميل" data-en="Email">إيميل</option>
+      <option value="social" data-ar="فيسبوك أو إنستجرام" data-en="Facebook or Instagram">فيسبوك أو إنستجرام</option>
+      <option value="call" data-ar="مكالمة تليفون" data-en="Phone call">مكالمة تليفون</option>
+      <option value="site" data-ar="موقع أو إعلان" data-en="Website or ad">موقع أو إعلان</option>
+    </select>
+    <div class="privacy">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1B6BFF" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span id="privacyTxt">الفحص كله بيحصل على موبايلك. الرسالة مش بتتبعت لأي سيرفر. الحاجة الوحيدة اللي بتخرج هي اسم الدومين، بنسأل بيه سجلات عامة (RDAP و DNS) عشان نعرف عمر الموقع.</span>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+
+  <footer>
+    <b>كاشف</b> · <span id="footBrand">منتج من Datrix</span><br>
+    <span id="footNote">النتيجة مؤشر مبني على أنماط معروفة، مش حكم نهائي ولا ضمان. الأداة مش بديل عن البنك أو المحامي أو الشرطة.</span>
+  </footer>
+</main>
+
+<script>
+/* Kashif / كاشف - scam-signal engine.
+   Runs fully in the browser. No server, no API key, no cost.
+   Deterministic: same text gives the same result, and every flag shows the
+   exact phrase it matched so nothing is a black box. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Kashif = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var ZERO = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+  var DIACRITICS = /[\u0617-\u061A\u064B-\u0652\u0670\u0640]/g;
+
+  function normalize(s) {
+    return String(s || '')
+      .replace(ZERO, '')
+      .replace(DIACRITICS, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u2010-\u2015]/g, '-')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // second pass for "w h a t s a p p" style spacing
+  function despaced(s) {
+    return s.replace(/(?:[^\s]\s){3,}[^\s]/g, function (m) { return m.replace(/\s/g, ''); });
+  }
+
+  /* ---------------- rules ---------------- */
+  // w = weight, cat = category, t = title, why = why it matters
+  var RULES = [
+    { id: 'prize', w: 16, cat: 'prize',
+      re: [/(فزت|ربحت|كسبت جائز[ةه]|جائز[ةه]|لقد تم اختيارك|تم اختيارك ك|الفائز|you have won|you've won|you won|congratulations,? you|winner|claim your (prize|reward)|جائزتك جاهز[ةه])/],
+      t: { ar: 'وعد بجائزة أو فوز', en: 'Prize or win bait' },
+      why: { ar: 'مفيش جوايز بتوصل من غير ما تدخل مسابقة بنفسك. الوعد بالجائزة هو الطعم اللي بيخليك تدفع رسوم "تسليم" أو تدخل بياناتك.', en: 'Real prizes do not arrive from nowhere. The promise is the hook that gets you to pay a "delivery fee" or hand over your details.' },
+      fix: 'dontPay' },
+
+    { id: 'payVerb', w: 9, cat: 'money',
+      re: [/(حول|تحويل مبلغ|ابعت مبلغ|ادفع|دفع رسوم|ارسل مبلغ|عايز منك تحول|send money|transfer the (amount|money)|make a payment|wire transfer|deposit)/],
+      t: { ar: 'طلب تحويل أو دفع', en: 'Payment or transfer request' },
+      why: { ar: 'أغلب عمليات النصب بتبدأ بطلب تحويل صغير. أي تحويل بتروح لشخص مش عارفه، مش بيرجع.', en: 'Most scams start with a small transfer request. Money sent to a stranger does not come back.' },
+      fix: 'dontPay' },
+
+    { id: 'payChannel', w: 12, cat: 'money',
+      re: [/(فودافون كاش|اتصالات كاش|اورنج كاش|انستا باي|انستاباي|instapay|فوري|fawry|ويسترن يونيون|western union|moneygram|paypal|باي بال|gift card|بطاق[ةه] هدايا|بطاق[ةه] جوجل بلاي|steam card|google play card|amazon card|ايتونز كارد|itunes card|usdt|trc20|binance|باينانس|bitcoin|بيتكوين|محفظ[ةه] رقمي[ةه]|crypto wallet)/],
+      t: { ar: 'وسيلة دفع صعبة الاسترجاع', en: 'Hard-to-reverse payment method' },
+      why: { ar: 'المحافظ والتحويلات وبطاقات الهدايا والعملات الرقمية مفيش فيها إلغاء أو استرجاع. المحتال بيفضلها عشان كده بالظبط.', en: 'Wallets, transfers, gift cards and crypto have no chargeback. That is exactly why scammers ask for them.' },
+      fix: 'dontPay' },
+
+    { id: 'advanceFee', w: 13, cat: 'money',
+      re: [/(رسوم التسليم|رسوم الشحن|رسوم التخليص|مصاريف الشحن|مصاريف التسليم|عمول[ةه] التحويل|دفع مقدم|مبلغ مقدم|تامين مقدم|ضمان مقدم|advance fee|processing fee|delivery fee|clearance fee|shipping fee|small fee|activation fee)/],
+      t: { ar: 'رسوم مطلوبة مقدماً', en: 'Upfront fee requested' },
+      why: { ar: 'دفع رسوم عشان تستلم حاجة "مجانية" أو "مكسبك" هو أشهر شكل نصب. الرسوم دي هي المكسب الحقيقي.', en: 'Paying a fee to receive something "free" or "yours" is the classic scam shape. The fee is the actual profit.' },
+      fix: 'dontPay' },
+
+    { id: 'depositAsk', w: 12, cat: 'money',
+      re: [/(تامين (الاول|مقدم|مطلوب)|مقدم تعاقد|دفع[ةه] مقدم[ةه]|عربون|advance payment|security deposit|refundable deposit|registration fee)/],
+      t: { ar: 'مطلوب منك مبلغ قبل أي حاجة', en: 'Money wanted before anything happens' },
+      why: { ar: 'في التعامل الحقيقي الفلوس بتتحرك بعد ما تستلم حاجة أو تتعاقد كتابة. المبلغ المقدم قبل أي مقابل هو اللي بيضيع.', en: 'In an honest deal money moves after you receive something or sign. An upfront amount before anything is what gets lost.' },
+      fix: 'dontPay' },
+
+    { id: 'jobOffer', w: 13, cat: 'job',
+      re: [/(شغل من البيت|شغل من المنزل|عمل من المنزل|وظيف[ةه] اونلاين|وظيف[ةه] من الموبايل|دخل يومي|ربح يومي|ارباح يومي[ةه]|راتب يومي|بدون خبر[ةه]|بدون مؤهل|شغل بسيط من الموبايل|تسويق براتب|work from home|earn daily|daily income|no experience needed|no experience required|easy money|data entry job|online job|part time online|simple tasks paid)/],
+      t: { ar: 'عرض شغل بمكسب سريع', en: 'Fast-money job offer' },
+      why: { ar: 'الشغل الحقيقي مش بيوعد بدخل يومي بدون خبرة. العروض دي بتتحول لطلب تحويل أو "تسويق" بفلوسك.', en: 'Real jobs do not promise daily pay with no experience. These offers turn into a transfer request or you "marketing" with your own money.' },
+      fix: 'verifyEmployer' },
+
+    { id: 'invest', w: 19, cat: 'invest',
+      re: [/(استثمار مضمون|ارباح مضمون[ةه]|ربح مضمون|عائد مضمون|مضاعف[ةه] الاموال|مضاعف[ةه] فلوسك|ربح 20 ?%|ربح 30 ?%|ربح 50 ?%|عائد يومي|عائد شهري|تداول عملات|فوركس|forex|منص[ةه] استثمار|guaranteed (profit|return|income)|double your (money|investment)|risk[- ]free (profit|investment)|passive income guaranteed)/],
+      t: { ar: 'وعد بأرباح مضمونة', en: 'Guaranteed-profit claim' },
+      why: { ar: 'مفيش استثمار حقيقي بيضمن أرباح. "الأرباح المضمونة" موجودة في النصب بس، والفلوس بتختفي بعد أول إيداع.', en: 'No real investment guarantees returns. "Guaranteed profit" exists only in scams, and the money disappears after the first deposit.' },
+      fix: 'dontPay' },
+
+    { id: 'urgency', w: 10, cat: 'urgency',
+      re: [/(عاجل|فورا|خلال 24 ساع[ةه]|خلال 24 ساعة|اخر فرص[ةه]|اخر يوم|اليوم فقط|الان فقط|حسابك هيتقفل|سيتم اغلاق|سيتم ايقاف|سيتم حظر|هيتم حظر|act now|urgent|immediately|within 24 hours|last chance|expires today|limited time|account will be (closed|suspended)|final notice)/],
+      t: { ar: 'ضغط بالوقت', en: 'Time pressure' },
+      why: { ar: 'الاستعجال مقصود عشان تتصرف قبل ما تفكر أو تسأل حد. الجهات الحقيقية بتدي مهلة وطرق تواصل رسمية.', en: 'The rush is deliberate so you act before thinking or asking anyone. Real institutions give deadlines and official channels.' },
+      fix: 'slowDown' },
+
+    { id: 'secrecy', w: 12, cat: 'secrecy',
+      re: [/(لا تخبر|متقولش لحد|متكلمش حد|سري للغاي[ةه]|بينك وبيني|سر بينا|do not tell|don't tell|dont tell|keep this (confidential|between us)|confidential)/],
+      t: { ar: 'طلب سرية', en: 'Asks you to keep it secret' },
+      why: { ar: 'طلب السرية بيمنعك من إن حد ينبهك. مفيش جهة أو شركة شريفة بتطلب منك تخبي التعامل.', en: 'Secrecy keeps anyone from warning you. No honest company or authority asks you to hide a deal.' },
+      fix: 'slowDown' },
+
+    { id: 'otp', w: 24, cat: 'creds',
+      re: [/(كود التحقق|رمز التحقق|كود otp|otp|one time password|الكود اللي وصلك|الكود الذي وصلك|الرقم السري|رمز الدخول|verification code|verification pin|code you received)/],
+      t: { ar: 'طلب كود تحقق', en: 'Asks for a verification code' },
+      why: { ar: 'كود التحقق هو مفتاح حسابك. مفيش بنك ولا شركة بتطلبه منك على واتساب أو تليفون. اللي بياخده بيدخل حسابك.', en: 'A verification code is the key to your account. No bank or company asks for it over chat. Whoever gets it is inside your account.' },
+      fix: 'neverShareCode' },
+
+    { id: 'cardData', w: 24, cat: 'creds',
+      re: [/(بياناتك البنكي[ةه]|بيانات الكارت|رقم الكارت|رقم البطاق[ةه] (البنكي|الائتمان)|cvv|cvc|تاريخ الانتهاء|كود البطاق[ةه]|card number|cvv|expiry date|الرقم السري للبطاق[ةه]|pin code|كلم[ةه] المرور|password)/],
+      t: { ar: 'طلب بيانات دخول أو بطاقة', en: 'Asks for card or login details' },
+      why: { ar: 'البيانات دي كافية لسحب فلوسك أو الدخول لحسابك. مفيش جهة محترمة بتطلبها في رسالة.', en: 'These details are enough to take your money or enter your account. No legitimate institution asks for them in a message.' },
+      fix: 'neverShareCode' },
+
+    { id: 'idDocs', w: 15, cat: 'creds',
+      re: [/(صور[ةه] البطاق[ةه]|بطاق[ةه] الرقم القومي|الرقم القومي|صور[ةه] جواز السفر|جواز السفر|passport copy|id card photo|national id|social security number|ssn|سيلفي بالبطاق[ةه])/],
+      t: { ar: 'طلب مستندات هوية', en: 'Asks for ID documents' },
+      why: { ar: 'صور الهوية بتستخدم في فتح حسابات وانتحال شخصية. مبتتبعتش لأي حد عرفته من رسالة.', en: 'ID copies are used to open accounts and impersonate you. Never send them to someone you met in a message.' },
+      fix: 'neverShareCode' },
+
+    { id: 'fakeAuthority', w: 13, cat: 'authority',
+      re: [/(البنك المركزي|بنك مصر|البنك الاهلي|جه[ةه] رسمي[ةه]|وزار[ةه]|مصلح[ةه]|مصلح[ةه] الضرائب|الضرائب|الجمارك|الشهر العقاري|البريد المصري|شرك[ةه] الكهربا|شرك[ةه] الميا[ةه]|ministry|government|tax refund|hmrc|irs|customs|police|interpol|account (has been )?suspended|unusual activity|نشاط غير معتاد|تم ايقاف حسابك|حسابك موقوف|تم تجميد حسابك|مخالفات مروري[ةه]|غرام[ةه] مستحقة)/],
+      t: { ar: 'انتحال جهة رسمية', en: 'Impersonates an institution' },
+      why: { ar: 'الجهات الرسمية بتتواصل بخطابات رسمية أو من موقعها، مش برسالة على واتساب بلينك دفع. ده أشهر قالب نصب.', en: 'Institutions contact you by official letter or their own site, not by a chat message with a payment link. This is a very common scam template.' },
+      fix: 'verifyDirect' },
+
+    { id: 'shipment', w: 12, cat: 'authority',
+      re: [/(شحنتك|الشحنتك|طرود|الطلب بتاعك|طلبك محتجز|شحنتك محتجزة|محتجز في الجمارك|رسوم التخليص|تعذر تسليم|محاول[ةه] توصيل|package|parcel|delivery failed|unable to deliver|customs clearance|dhl|aramex|fedex|smsa)/],
+      t: { ar: 'شحنة أو طرد محتجز', en: 'Held package or delivery' },
+      why: { ar: 'رسايل "شحنتك محتجزة ادفع رسوم" منتشرة جداً وبتحاكي شركات الشحن. الشركة الحقيقية بتستخدم رقم تتبع وموقعها الرسمي.', en: 'The "your parcel is held, pay a fee" message imitates couriers. Real couriers use a tracking number and their own site.' },
+      fix: 'verifyDirect' },
+
+    { id: 'clickHere', w: 11, cat: 'link',
+      re: [/(اضغط علي الرابط|اضغط هنا|اضغط الرابط|من هنا|click the link|click here|verify now|confirm your (account|identity)|تاكيد الحساب|تحديث بياناتك|حدث بياناتك|ادخل بياناتك|سجل بياناتك|update your (account|details)|login to confirm|verify your account)/],
+      t: { ar: 'دعوة للضغط أو إدخال بيانات', en: 'Push to click or enter details' },
+      why: { ar: 'اللينك بيفتح صفحة شبه الحقيقية بتاخد اسمك وكلمة السر أو بيانات الكارت.', en: 'The link opens a look-alike page that collects your login or card details.' },
+      fix: 'dontClick' },
+
+    { id: 'appInstall', w: 12, cat: 'link',
+      re: [/(حمل التطبيق من|نزل التطبيق من|حمل الابلكيشن|install (the )?app from|download (the )?app from|\.apk|apk file)/],
+      t: { ar: 'تطبيق من لينك خارجي', en: 'App install from an outside link' },
+      why: { ar: 'تطبيق خارج المتاجر الرسمية بيقدر يشوف رسايلك وحساباتك. ده أخطر من اللينك نفسه.', en: 'An app installed outside official stores can read your messages and accounts. That is worse than the link itself.' },
+      fix: 'dontClick' },
+
+    { id: 'crypto', w: 12, cat: 'money',
+      re: [/(usdt|trc20|binance|باينانس|bitcoin|بيتكوين|ethereum|محفظ[ةه] رقمي[ةه]|wallet address|عنوان المحفظ[ةه]|seed phrase|العبار[ةه] السرية)/],
+      t: { ar: 'تعامل بعملة رقمية', en: 'Crypto rails' },
+      why: { ar: 'تحويل العملات الرقمية نهائي ومفيش جهة ترجعه. مفيش حماية للمشتري.', en: 'Crypto transfers are final and nobody can reverse them. There is no buyer protection.' },
+      fix: 'dontPay' },
+
+    { id: 'offPlatform', w: 6, cat: 'pressure',
+      re: [/(كلمني خاص|راسلني خاص|dm me|كلمني علي الواتس|كلمني واتساب|واتساب فقط|whatsapp only|بره الموقع|خارج الموقع|off platform|outside the app)/],
+      t: { ar: 'نقل الكلام خارج المنصة', en: 'Move the talk off-platform' },
+      why: { ar: 'الخروج من المنصة بيشيل أي حماية أو سجل للتعامل، وبيخلي مفيش دليل لو حصل نصب.', en: 'Leaving the platform removes any protection or record, and leaves no evidence if you are scammed.' },
+      fix: 'slowDown' },
+
+    { id: 'tooGood', w: 11, cat: 'other',
+      re: [/(مجانا بالكامل|بدون اي مقابل|من غير تعب|من غير مجهود|ربح سريع|فلوس سهلة|free money|easy money|no effort|get paid to do nothing|100% free)/],
+      t: { ar: 'عرض أحسن من اللازم', en: 'Too-good-to-be-true offer' },
+      why: { ar: 'لو العرض أحسن من الطبيعي، الغرض منه إنك تدفع أو تدخل بيانات. مفيش استثناء.', en: 'When an offer is better than normal, its purpose is to make you pay or enter details. There is no exception.' },
+      fix: 'slowDown' },
+
+    { id: 'personalContact', w: 7, cat: 'contact',
+      re: [/(رقمي الشخصي|رقمي ده|اتصل علي الرقم|كلمني علي رقمي|my personal number|call me on|text me on|واتساب: ?\+?\d)/],
+      t: { ar: 'تواصل من رقم شخصي', en: 'Personal-number contact' },
+      why: { ar: 'الشركات بتتواصل من أرقام موحدة أو إيميل رسمي، مش من رقم شخصي.', en: 'Companies contact you from official numbers or email, not a personal phone.' },
+      fix: 'verifyDirect' },
+
+    { id: 'grammarBait', w: 5, cat: 'other',
+      re: [/(عزيزي العميل|عزيزي المستخدم|dear customer|dear user|dear beneficiary|عزيزي الفائز)/],
+      t: { ar: 'خطاب عام بدون اسمك', en: 'Generic greeting, no name' },
+      why: { ar: 'الجهة اللي بتتعامل معاك بجد بتعرف اسمك. الخطاب العام علامة رسالة جماعية.', en: 'An institution that really deals with you knows your name. A generic greeting marks a bulk message.' },
+      fix: null }
+  ];
+
+  /* ---------------- links ---------------- */
+  var SHORTENERS = ['bit.ly','bitly.com','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','cutt.ly','rb.gy','shorturl.at','tiny.cc','rebrand.ly','s.id','lnkd.in','t.ly','shorte.st','adf.ly','trib.al','buff.ly','surl.li','clck.ru','v.gd','tiny.one','urlz.fr','short.gy'];
+  var CHAT_LINKS = ['t.me','telegram.me','wa.me','chat.whatsapp.com','wa.link','m.me','facebook.com/messages'];
+  var HIGH_ABUSE_TLD = ['tk','ml','ga','cf','gq','xyz','top','click','icu','buzz','cfd','cyou','sbs','rest','quest','monster','lol','autos','bond','beauty','hair','makeup','skin','cam','surf','bar','work','loan','download','racing','win','bid','stream','gdn','review','date','party','men','kim','country','cricket','science','faith','accountant','webcam','zip','mov'];
+  var SOFT_TLD = ['online','site','space','website','store','shop','live','fun','life','today','info','biz','pro','club','vip','link','press','host','support','help','services','center'];
+  var BRANDS = ['vodafone','instapay','cib','nbe','banquemisr','hsbc','barclays','paypal','amazon','netflix','whatsapp','facebook','instagram','telegram','google','apple','microsoft','dhl','aramex','fedex','smsa','stc','etisalat','orange','binance','coinbase','revolut','wise','visa','mastercard','tiktok','youtube','linkedin','steam','etisalat','we','fawry','fawrypay','nbe','post','egyptpost','suezcanal','uber','talabat','noon','jumia','shein','alibaba','aliexpress'];
+  var PHISH_PATH = ['login','signin','sign-in','verify','verification','secure','security','update','account','accounts','wallet','confirm','auth','password','billing','payment','unlock','recovery','validate','session'];
+
+  var URL_RE = /((?:https?:\/\/|www\.)[^\s<>"'()\[\]]+|(?<![\w@.\/-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|info|biz|xyz|top|tk|ml|ga|cf|gq|click|icu|buzz|cyou|sbs|rest|quest|monster|lol|shop|store|online|site|space|website|live|fun|life|today|link|vip|club|pro|app|dev|me|io|co|ly|gd|cc|tv|ws|pw|su|ru|cn|in|eg|sa|ae|kw|qa|bh|om|jo|ma|dz|tn|ly|sd|ye|iq|sy|lb|ps|tr|ir|pk|ng|ke|za|gh|uk|us|ca|au|de|fr|es|it|nl|be|ch|at|se|no|dk|fi|pl|cz|ro|gr|pt|ie|nz|br|mx|ar|cl|co|pe|id|my|sg|ph|th|vn|hk|tw|kr|jp)(?:\/[^\s<>"'()\[\]]*)?)/gi;
+
+  function extractLinks(text) {
+    var out = [], seen = {};
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      var raw = m[1].replace(/[.,;:!?]+$/, '');
+      var key = raw.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push(raw);
+    }
+    return out.slice(0, 5);
+  }
+
+  function parseUrl(raw) {
+    var s = raw.trim();
+    if (!/^[a-z]+:\/\//i.test(s)) s = 'http://' + s;
+    try {
+      var u = new URL(s);
+      return { href: u.href, host: u.hostname.toLowerCase(), path: (u.pathname + u.search).toLowerCase(), scheme: u.protocol.replace(':', ''), userinfo: u.username || u.password || '' };
+    } catch (e) { return null; }
+  }
+
+  function registrable(host) {
+    var parts = host.split('.');
+    if (parts.length <= 2) return host;
+    // handle known two-level public suffixes we care about
+    var two = parts.slice(-2).join('.');
+    var known2 = ['com.eg','gov.eg','edu.eg','net.eg','org.eg','co.uk','org.uk','gov.uk','ac.uk','com.sa','gov.sa','com.ae','gov.ae','co.ke','com.ng','com.tr','co.za','com.br','com.au','co.jp','co.in','com.pk','com.qa','com.kw','com.bh','com.om','com.jo','com.ly','com.sd'];
+    if (known2.indexOf(two) !== -1 && parts.length >= 3) return parts.slice(-3).join('.');
+    return two;
+  }
+
+  function tldOf(host) {
+    var parts = host.split('.');
+    return parts[parts.length - 1];
+  }
+
+  /* ---------------- live link checks (public, keyless) ---------------- */
+  function timeout(ms, promise) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('timeout')); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function parseRdap(json) {
+    var events = (json && json.events) || [];
+    for (var i = 0; i < events.length; i++) {
+      if (events[i].eventAction === 'registration' && events[i].eventDate) {
+        var days = Math.floor((Date.now() - new Date(events[i].eventDate).getTime()) / 86400000);
+        return { ok: true, registered: events[i].eventDate, days: days };
+      }
+    }
+    return { ok: false, reason: 'no-date' };
+  }
+
+  function rdapDomainAge(host, fetchImpl) {
+    var reg = registrable(host);
+    var tld = tldOf(reg);
+    var headers = { accept: 'application/rdap+json, application/json' };
+    var urls = ['https://rdap.org/domain/' + encodeURIComponent(reg)];
+    if (tld === 'com' || tld === 'net') urls.push('https://rdap.verisign.com/' + tld + '/v1/domain/' + encodeURIComponent(reg));
+    if (tld === 'org') urls.push('https://rdap.publicinterestregistry.org/rdap/domain/' + encodeURIComponent(reg));
+    if (tld === 'io') urls.push('https://rdap.nic.io/domain/' + encodeURIComponent(reg));
+
+    function attempt(i) {
+      if (i >= urls.length) return Promise.resolve({ ok: false, reason: 'unavailable' });
+      return timeout(9000, fetchImpl(urls[i], { headers: headers }))
+        .then(function (r) {
+          if (!r.ok) throw new Error('status ' + r.status);
+          return r.json();
+        })
+        .then(function (j) {
+          var parsed = parseRdap(j);
+          if (parsed.ok) return parsed;
+          throw new Error('no-date');
+        })
+        .catch(function () { return attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+
+  function dnsLookup(host, fetchImpl) {
+    var url = 'https://dns.google/resolve?name=' + encodeURIComponent(host) + '&type=A';
+    return timeout(7000, fetchImpl(url))
+      .then(function (r) { if (!r.ok) throw new Error('dns status'); return r.json(); })
+      .then(function (j) { return { ok: true, status: j.Status, hasA: !!(j.Answer && j.Answer.length) }; })
+      .catch(function (e) { return { ok: false, reason: e.message }; });
+  }
+
+  function inspectLink(raw, fetchImpl, dict) {
+    var u = parseUrl(raw);
+    if (!u) return Promise.resolve(null);
+    var flags = [];
+    var host = u.host;
+    var tld = tldOf(host);
+    var reg = registrable(host);
+
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('ipHost');
+    if (/xn--/.test(host)) flags.push('punycode');
+    if (/[^\x00-\x7F]/.test(host)) flags.push('unicodeHost');
+    if (u.userinfo) flags.push('userinfo');
+    if (SHORTENERS.indexOf(reg) !== -1) flags.push('shortener');
+    if (CHAT_LINKS.indexOf(reg) !== -1 || CHAT_LINKS.indexOf(host) !== -1) flags.push('chatLink');
+    if (HIGH_ABUSE_TLD.indexOf(tld) !== -1) flags.push('riskyTld');
+    else if (SOFT_TLD.indexOf(tld) !== -1) flags.push('softTld');
+    if ((host.match(/-/g) || []).length >= 3) flags.push('manyHyphens');
+    if (host.length > 28) flags.push('longHost');
+    if (u.scheme === 'http') flags.push('noHttps');
+
+    var labels = host.split('.');
+    var sub = labels.slice(0, Math.max(0, labels.length - reg.split('.').length)).join('.');
+    var brandHit = null;
+    for (var i = 0; i < BRANDS.length; i++) {
+      if (sub.indexOf(BRANDS[i]) !== -1 && reg.indexOf(BRANDS[i]) === -1) { brandHit = BRANDS[i]; break; }
+    }
+    if (brandHit) flags.push('brandSubdomain');
+
+    var pathHit = null;
+    for (var p = 0; p < PHISH_PATH.length; p++) {
+      if (u.path.indexOf(PHISH_PATH[p]) !== -1) { pathHit = PHISH_PATH[p]; break; }
+    }
+    if (pathHit) flags.push('phishPath');
+
+    return Promise.all([
+      fetchImpl ? rdapDomainAge(host, fetchImpl) : Promise.resolve({ ok: false, reason: 'offline' }),
+      fetchImpl ? dnsLookup(host, fetchImpl) : Promise.resolve({ ok: false, reason: 'offline' })
+    ]).then(function (res) {
+      var rdap = res[0], dns = res[1];
+      var dnsState = dns.ok ? (dns.status === 3 ? false : (dns.status === 0 && dns.hasA ? true : null)) : null;
+      if (dnsState === false) flags.push('noDns');
+      if (rdap.ok) {
+        if (rdap.days < 30) flags.push('newDomain30');
+        else if (rdap.days < 90) flags.push('newDomain90');
+        else if (rdap.days < 365) flags.push('newDomain365');
+      }
+      return { raw: raw, host: host, reg: reg, flags: flags, ageDays: rdap.ok ? rdap.days : null, registered: rdap.ok ? rdap.registered : null, dnsOk: dnsState, brandHit: brandHit };
+    });
+  }
+
+  var LINK_FLAGS = {
+    ipHost:      { w: 22, t: { ar: 'اللينك عنوان IP مش اسم موقع', en: 'Link is a raw IP address' }, why: { ar: 'المواقع الحقيقية بتستخدم أسماء، والعنوان الرقمي بيستخدم لإخفاء مين وراء الصفحة.', en: 'Real sites use names. A bare IP hides who is behind the page.' } },
+    punycode:    { w: 24, t: { ar: 'اسم موقع بحروف مشابهة', en: 'Look-alike (punycode) domain' }, why: { ar: 'الحروف دي بتتشابه بصرياً مع حروف لاتينية، وبتستخدم لتقليد موقع معروف. ده تزوير مقصود.', en: 'These characters look like Latin letters and are used to copy a known site. That is deliberate forgery.' } },
+    unicodeHost: { w: 20, t: { ar: 'حروف غريبة في اسم الموقع', en: 'Unusual characters in the domain' }, why: { ar: 'أسماء المواقع الرسمية بتستخدم حروف لاتينية بسيطة. الحروف الغريبة علامة تقليد.', en: 'Official domains use plain Latin letters. Unusual characters signal a copy.' } },
+    userinfo:    { w: 20, t: { ar: 'اللينك مخفي وراه موقع تاني', en: 'Link hides its real destination' }, why: { ar: 'الشكل ده بيخلي اللينك يبان كأنه موقع معروف وهو رايح لمكان تاني.', en: 'This shape makes the link look like a known site while it goes somewhere else.' } },
+    shortener:   { w: 11, t: { ar: 'لينك مختصر', en: 'Shortened link' }, why: { ar: 'الاختصار بيخفي العنوان الحقيقي، ومفيش طريقة تعرف الصفحة قبل ما تفتحها.', en: 'Shortening hides the real address. You cannot know the page before opening it.' } },
+    chatLink:    { w: 8,  t: { ar: 'لينك لمحادثة مباشرة', en: 'Direct chat link' }, why: { ar: 'اللينك بيفتح محادثة مع شخص، مش موقع جهة معروفة.', en: 'The link opens a chat with a person, not an institution page.' } },
+    riskyTld:    { w: 9,  t: { ar: 'امتداد موقع كثير النصب', en: 'High-abuse domain ending' }, why: { ar: 'الامتدادات دي رخيصة ومجانية التسجيل تقريباً، فبتستخدم في النصب أكتر من غيرها.', en: 'These endings are cheap or nearly free to register, so they appear in scams far more than others.' } },
+    softTld:     { w: 4,  t: { ar: 'امتداد موقع تجاري رخيص', en: 'Cheap commercial domain ending' }, why: { ar: 'لوحده مش دليل، بس مع علامات تانية بيرفع الشك.', en: 'Not proof alone, but with other signals it raises the risk.' } },
+    manyHyphens: { w: 6,  t: { ar: 'شرطات كتير في اسم الموقع', en: 'Many hyphens in the domain' }, why: { ar: 'الأسماء دي بتتقصد لتبان شبه اسم شركة، زي شركة-خدمة-رسمي.', en: 'These names are built to look like a company name, such as company-official-service.' } },
+    longHost:    { w: 5,  t: { ar: 'اسم موقع طويل جداً', en: 'Very long domain name' }, why: { ar: 'الطول بيخلي الجزء المهم من العنوان يختفي في الموبايل.', en: 'The length pushes the important part off a phone screen.' } },
+    noHttps:     { w: 5,  t: { ar: 'لينك غير مشفر', en: 'Link is not encrypted' }, why: { ar: 'بدون تشفير أي بيانات تدخلها مكشوفة.', en: 'Without encryption anything you type is exposed.' } },
+    brandSubdomain: { w: 20, t: { ar: 'اسم شركة معروفة في موقع تاني', en: 'Known brand name inside another domain' }, why: { ar: 'اسم الشركة موضوع في بداية اللينك عشان يطمنك، والموقع الحقيقي في الآخر مختلف.', en: 'The brand name is placed at the start to reassure you, while the real site at the end is different.' } },
+    phishPath:   { w: 11, t: { ar: 'اللينك رايح لصفحة تسجيل دخول', en: 'Link goes to a login page' }, why: { ar: 'صفحة "تأكيد الحساب" اللي جاية من لينك في رسالة هي اللي بتاخد كلمة السر.', en: 'A "confirm your account" page reached from a message link is where passwords are collected.' } },
+    noDns:       { w: 22, t: { ar: 'الموقع غير موجود فعلاً', en: 'Domain does not resolve' }, why: { ar: 'اسم الموقع مش موجود في نظام الأسماء العالمي. اللينك ميت أو لسه بيتبني.', en: 'The domain is not in the global name system. The link is dead or not live yet.' } },
+    newDomain30: { w: 24, t: { ar: 'الموقع عمره أقل من شهر', en: 'Domain is under a month old' }, why: { ar: 'مواقع النصب بتتعمل قبل الحملة بأيام وتتقفل بعدها. العمر الجديد من أقوى العلامات.', en: 'Scam sites are registered days before a campaign and dropped after. A brand-new domain is one of the strongest signals.' } },
+    newDomain90: { w: 16, t: { ar: 'الموقع عمره أقل من 3 شهور', en: 'Domain is under 3 months old' }, why: { ar: 'الجهات والشركات الحقيقية مواقعها قديمة. العمر القصير بيرفع الشك.', en: 'Real institutions have old sites. A short history raises the risk.' } },
+    newDomain365:{ w: 8,  t: { ar: 'الموقع عمره أقل من سنة', en: 'Domain is under a year old' }, why: { ar: 'مش دليل لوحده، بس مع علامات تانية بيزود الشك.', en: 'Not proof alone, but it adds weight with other signals.' } }
+  };
+
+  /* ---------------- analysis ---------------- */
+  function analyze(text, opts) {
+    opts = opts || {};
+    var fetchImpl = opts.fetch ? opts.fetch : (typeof fetch === 'function' ? fetch.bind(null) : null);
+    var raw = String(text || '');
+    var norm = normalize(raw);
+    var desp = despaced(norm);
+    var hits = [];
+    var seenIds = {};
+
+    function testRule(rule, hay) {
+      for (var i = 0; i < rule.re.length; i++) {
+        var m = hay.match(rule.re[i]);
+        if (m) return m[0];
+      }
+      return null;
+    }
+
+    for (var i = 0; i < RULES.length; i++) {
+      var rule = RULES[i];
+      var ev = testRule(rule, norm) || testRule(rule, desp);
+      if (ev && !seenIds[rule.id]) {
+        seenIds[rule.id] = 1;
+        hits.push({ id: rule.id, cat: rule.cat, w: rule.w, t: rule.t, why: rule.why, fix: rule.fix, evidence: ev });
+      }
+    }
+
+    var flags = hits.slice();
+    function addFlag(id, w, t, why, evidence, fix) {
+      if (seenIds[id]) return;
+      seenIds[id] = 1;
+      flags.push({ id: id, cat: 'combo', w: w, t: t, why: why, evidence: evidence || '', fix: fix || null });
+    }
+
+    var has = function (id) { return !!seenIds[id]; };
+    var moneyAsk = has('payVerb') || has('payChannel') || has('advanceFee') || has('invest') || has('crypto');
+    var links = extractLinks(raw);
+
+    // combinations that matter more than the parts
+    if (moneyAsk && has('urgency')) {
+      addFlag('comboMoneyUrgency', 14,
+        { ar: 'طلب فلوس مع ضغط بالوقت', en: 'Money request plus time pressure' },
+        { ar: 'التوليفة دي هي قلب النصب: تخليك تدفع قبل ما تتحقق. لو العرض حقيقي، مش هيتوقف على دقايق.', en: 'This combination is the heart of a scam: it gets you to pay before checking. A real offer does not expire in minutes.' },
+        null, 'dontPay');
+    }
+    if (links.length && (has('prize') || has('jobOffer') || has('fakeAuthority') || has('shipment'))) {
+      addFlag('comboLinkBait', 10,
+        { ar: 'لينك مع عرض أو إنذار', en: 'Link attached to an offer or warning' },
+        { ar: 'اللينك هنا هو أداة السحب: بيفتح صفحة بتاخد بياناتك أو تطبيق بيقفل عليك.', en: 'The link is the hook: it opens a page that collects your details or an app that locks you in.' },
+        links[0], 'dontClick');
+    }
+    if (has('fakeAuthority') && has('otp')) {
+      addFlag('comboFakeBankOtp', 12,
+        { ar: 'جهة رسمية بتطلب كود', en: 'Institution asking for a code' },
+        { ar: 'مفيش بنك أو جهة بتطلب كود التحقق. الطلب نفسه هو الدليل.', en: 'No bank or authority asks for your verification code. The request itself is the proof.' },
+        null, 'neverShareCode');
+    }
+    if (has('secrecy') && moneyAsk) {
+      addFlag('comboSecrecyMoney', 10,
+        { ar: 'سرية مع طلب فلوس', en: 'Secrecy plus a money request' },
+        { ar: 'الطلب ده مش بيحصل في تعامل شريف. الغرض منه إن محدش ينبهك.', en: 'This never happens in an honest deal. The point is that nobody warns you.' },
+        null, 'slowDown');
+    }
+
+    if (has('payVerb') && /(تامين|ضمان|كفاله|deposit|عربون)/.test(norm) && !has('depositAsk')) {
+      addFlag('comboDeposit', 11,
+        { ar: 'دفعة تأمين مع طلب تحويل', en: 'Deposit plus a transfer request' },
+        { ar: 'التأمين قبل أي شغل أو أي مقابل هو الطريقة اللي بياخدوا بيها أول مبلغ، وبعدها بيختفوا.', en: 'A deposit before any work or any delivery is how the first payment is taken, and then they vanish.' },
+        null, 'dontPay');
+    }
+
+    var textTooShort = norm.length < 25;
+
+    var linkResults = [];
+    var chain = Promise.resolve();
+    if (links.length && fetchImpl && opts.links !== false) {
+      links.forEach(function (rawLink) {
+        chain = chain.then(function () {
+          return inspectLink(rawLink, fetchImpl).then(function (r) {
+            if (!r) return;
+            linkResults.push(r);
+            r.flags.forEach(function (fid) {
+              var def = LINK_FLAGS[fid];
+              if (!def) return;
+              var uniq = 'link:' + fid + ':' + r.host;
+              if (seenIds[uniq]) return;
+              seenIds[uniq] = 1;
+              flags.push({
+                id: uniq, cat: 'link', w: def.w, t: def.t, why: def.why,
+                evidence: r.raw, fix: (fid === 'noDns' || fid === 'ipHost' || fid === 'punycode') ? 'dontClick' : 'dontClick'
+              });
+            });
+            if (r.ageDays !== null && r.ageDays < 365 && !seenIds['aged:' + r.host]) {
+              seenIds['aged:' + r.host] = 1;
+            }
+          });
+        });
+      });
+    } else if (links.length) {
+      linkResults = links.map(function (l) {
+        var u = parseUrl(l);
+        return u ? { raw: l, host: u.host, reg: registrable(u.host), flags: [], ageDays: null, registered: null, dnsOk: null, brandHit: null } : null;
+      }).filter(Boolean);
+    }
+
+    return chain.then(function () {
+      // score
+      var score = 0, cats = {};
+      flags.forEach(function (f) {
+        score += f.w;
+        cats[f.cat] = 1;
+      });
+      if (textTooShort && score > 0) score = Math.round(score * 0.7);
+      score = Math.min(100, Math.round(score));
+
+      var level = score >= 70 ? 'veryHigh' : score >= 45 ? 'high' : score >= 20 ? 'medium' : 'low';
+      if (textTooShort && level !== 'low') level = 'medium';
+
+      // strongest first, keep the list readable
+      flags.sort(function (a, b) { return b.w - a.w; });
+
+      var fixes = {};
+      flags.forEach(function (f) { if (f.fix) fixes[f.fix] = 1; });
+
+      return {
+        score: score,
+        level: level,
+        flags: flags,
+        links: linkResults,
+        categoryCount: Object.keys(cats).length,
+        textTooShort: textTooShort,
+        fixes: Object.keys(fixes),
+        charCount: norm.length,
+        checkedLinks: !!fetchImpl && opts.links !== false
+      };
+    });
+  }
+
+  return {
+    analyze: analyze,
+    normalize: normalize,
+    extractLinks: extractLinks,
+    registrable: registrable,
+    RULES: RULES,
+    LINK_FLAGS: LINK_FLAGS
+  };
+});
+
+</script>
+<script>
+(function(){
+'use strict';
+
+var LANG = (localStorage.getItem('kashif_lang') || 'ar');
+
+var T = {
+  ar: {
+    brand:'كاشف',
+    h1:'افحص أي رسالة أو عرض قبل ما تتصرف',
+    sub:'الصق الرسالة اللي وصلتك، واعرف علامات النصب فيها وليه مهمة، واعمل إيه بعد كده.',
+    lblMsg:'الرسالة أو العرض',
+    ph:'الزق هنا نص الرسالة زي ما وصلتك بالظبط…',
+    go:'افحص الرسالة',
+    goBusy:'بيحلل…',
+    example:'جرّب مثال',
+    shot:'من صورة (سكرين شوت)',
+    clear:'مسح',
+    lblCh:'وصلتك منين؟ (اختياري)',
+    privacy:'الفحص كله بيحصل على موبايلك. الرسالة مش بتتبعت لأي سيرفر. الحاجة الوحيدة اللي بتخرج هي اسم الدومين، بنسأل بيه سجلات عامة (RDAP و DNS) عشان نعرف عمر الموقع.',
+    footBrand:'منتج من Datrix',
+    footNote:'النتيجة مؤشر مبني على أنماط معروفة، مش حكم نهائي ولا ضمان. الأداة مش بديل عن البنك أو المحامي أو الشرطة.',
+    empty:'اكتب الرسالة الأول، أو اضغط "جرّب مثال".',
+    tooShort:'النص قصير جداً. الزق الرسالة كاملة عشان التحليل يبقى له معنى.',
+    score:'درجة الخطر',
+    flags:'العلامات اللي لقيناها',
+    noFlags:'مفيش علامات معروفة في النص ده.',
+    noFlagsBody:'ده مش معناه إن الرسالة آمنة. لو فيها طلب فلوس أو بيانات، أو جاية من حد مش عارفه، اتعامل معاها بالحذر واتأكد من القناة الرسمية بنفسك.',
+    links:'اللينكات في الرسالة',
+    actions:'اعمل إيه دلوقتي',
+    copy:'انسخ النتيجة',
+    copied:'اتنسخت',
+    expl:'إزاي بنحسب الدرجة؟',
+    explBody:'كل علامة ليها وزن حسب خطورتها. الوزن بيزيد لو أكتر من علامة ظهرت مع بعض (مثلاً طلب فلوس مع استعجال). الدرجة من 100، وأي علامة بتظهر بنصها اللي اتطابق عشان تراجعها بنفسك. مفيش أي جزء من التحليل بيتم على سيرفر.',
+    ageDays:'عمر الموقع {d} يوم',
+    ageUnknown:'عمر الموقع مش معروف',
+    ageOld:'الموقع قديم ({d} يوم)',
+    dnsNo:'الدومين مش موجود',
+    dnsYes:'الدومين موجود',
+    dom:'الدومين',
+    noLinks:'مفيش لينكات.',
+    flagsNote:'الرقم جنب كل علامة هو وزنها في الحساب.',
+    lvlVeryHigh:'علامات نصب قوية جداً',
+    lvlHigh:'علامات نصب واضحة',
+    lvlMedium:'فيه علامات تستاهل الحذر',
+    lvlLow:'مفيش علامات معروفة',
+    vVeryHigh:'النص ده فيه كل عناصر الرسالة الاحتيالية: طلب فلوس أو بيانات مع ضغط وإلحاح. متبعتش أي حاجة ومتفتحش أي لينك، ولو بعت حاجة بالفعل اتصرف فوراً.',
+    vHigh:'النص ده فيه أكتر من علامة من علامات النصب المعروفة. الأرجح إنه محاولة نصب. اتأكد من الجهة بنفسك من قناة رسمية قبل أي خطوة.',
+    vMedium:'فيه علامات بتتكرر في النصب، بس مش كفاية للحكم. خد حذرك، ومتبعتش فلوس أو بيانات لحد قبل ما تتأكد بنفسك.',
+    vLow:'مفيش علامات معروفة في النص ده. ده مش معناه إنه آمن: النصب بيتغير، والحكم في النهاية ليك.',
+    indicator:'مؤشر مش حكم',
+    fix_dontPay:'متبعتش فلوس ولا تدفع أي رسوم. لو دفعت بالفعل، كلم البنك أو المحفظة فوراً وقولهم إن العملية نصب.',
+    fix_neverShareCode:'لو بعت كود تحقق أو بيانات كارت، غيّر كلمة السر فوراً من الموقع الرسمي، وقفل الكارت من تطبيق البنك، وراقب العمليات.',
+    fix_dontClick:'متفتحش اللينك. لو فتحته ومدخلتش بيانات، اقفله. لو دخلت بيانات، غيّر كلمة السر بنفسك من الموقع الرسمي.',
+    fix_verifyDirect:'اتأكد بنفسك من رقم أو لينك الجهة: ابحث عنها بنفسك، أو اتصل بالرقم المطبوع على الكارت أو الفاتورة، مش الرقم اللي في الرسالة.',
+    fix_slowDown:'خد وقتك. أي حد بيستعجلك عشان تتصرف قبل ما تفكر، ده سبب يزيد شكك مش يقلله.',
+    fix_verifyEmployer:'اطلب اسم الشركة الكامل ورقم السجل التجاري، وابحث عنها برة الرسالة، ومتبعتش فلوس لأي "شغل" قبل تعاقد مكتوب.',
+    ocrLoad:'بنحمل أداة قراءة الصور، أول مرة بس. ممكن تاخد شوية.',
+    ocrRead:'بنقرأ الصورة…',
+    ocrFail:'مقدرناش نقرا الصورة. جرّب صورة أوضح، أو الزق النص بالمرة.',
+    ocrOk:'قرينا الصورة. راجع النص قبل الفحص لو مش واضح.',
+    analyzing:'بنفحص اللينكات…',
+    copyHead:'نتيجة فحص كاشف',
+    examples:[
+      'مبروك! لقد تم اختيارك كفائز بجائزة 50000 جنيه من شركة فودافون. للاستلام ادفع رسوم الشحن 350 جنيه على فودافون كاش رقم 01012345678 خلال 24 ساعة. لا تخبر أحد.',
+      'عزيزي العميل، تم إيقاف حسابك البنكي لنشاط غير معتاد. لتأكيد الحساب ادخل بياناتك البنكية هنا: http://vodafone.verify-secure-login.xyz/account/login فوراً.',
+      'عندنا شغل من البيت بدون خبرة، دخل يومي 500 جنيه. كلمني على واتساب، ولازم تحول 100 جنيه تأمين الأول.'
+    ]
+  },
+  en: {
+    brand:'Kashif',
+    h1:'Check any message or offer before you act',
+    sub:'Paste what you received, see the scam signals and why each one matters, and what to do next.',
+    lblMsg:'The message or offer',
+    ph:'Paste the message exactly as you received it…',
+    go:'Check it',
+    goBusy:'Analysing…',
+    example:'Try an example',
+    shot:'From a screenshot',
+    clear:'Clear',
+    lblCh:'Where did it come from? (optional)',
+    privacy:'Everything runs on your phone. The message is never sent to a server. The only thing that leaves is the domain name, looked up in public registries (RDAP and DNS) to check the site age.',
+    footBrand:'A Datrix product',
+    footNote:'The result is an indicator based on known patterns, not a verdict or a guarantee. Not a substitute for your bank, a lawyer or the police.',
+    empty:'Type the message first, or tap "Try an example".',
+    tooShort:'The text is too short. Paste the whole message so the analysis means something.',
+    score:'Risk score',
+    flags:'Signals found',
+    noFlags:'No known signals in this text.',
+    noFlagsBody:'That does not mean it is safe. If it asks for money or details, or comes from someone you do not know, treat it with care and verify through the official channel yourself.',
+    links:'Links in the message',
+    actions:'What to do now',
+    copy:'Copy result',
+    copied:'Copied',
+    expl:'How is the score calculated?',
+    explBody:'Each signal carries a weight based on how dangerous it is. Weight goes up when several signals appear together (money request plus urgency, for example). The score runs to 100, and every signal shows the exact phrase it matched so you can check it yourself. Nothing is computed on a server.',
+    ageDays:'Site is {d} days old',
+    ageUnknown:'Site age unknown',
+    ageOld:'Site is {d} days old',
+    dnsNo:'Domain does not resolve',
+    dnsYes:'Domain resolves',
+    dom:'Domain',
+    noLinks:'No links.',
+    flagsNote:'The number next to each signal is its weight in the score.',
+    lvlVeryHigh:'Very strong scam signals',
+    lvlHigh:'Clear scam signals',
+    lvlMedium:'Some signals worth caution',
+    lvlLow:'No known signals',
+    vVeryHigh:'This text has the full shape of a scam: a request for money or details, plus pressure and urgency. Send nothing, open no links, and if you already sent something act now.',
+    vHigh:'This text carries more than one known scam signal. Most likely it is a scam attempt. Verify the sender yourself through an official channel before any step.',
+    vMedium:'Some signals that repeat in scams, but not enough to call it. Be careful, and send no money or details before checking yourself.',
+    vLow:'No known signals in this text. That does not mean it is safe: scams change, and the call is yours.',
+    indicator:'Indicator, not a verdict',
+    fix_dontPay:'Send no money and pay no fees. If you already paid, call your bank or wallet now and report it as a scam.',
+    fix_neverShareCode:'If you shared a code or card details, change your password from the official site now, freeze the card in your bank app, and watch your transactions.',
+    fix_dontClick:'Do not open the link. If you opened it and typed nothing, close it. If you did type details, change your password yourself from the official site.',
+    fix_verifyDirect:'Verify the number or link yourself: search for the institution, or call the number printed on your card or bill, not the one in the message.',
+    fix_slowDown:'Take your time. Anyone rushing you to act before you think is a reason for more doubt, not less.',
+    fix_verifyEmployer:'Ask for the full company name and registration number, search for them outside the message, and pay nothing for a "job" before a written contract.',
+    ocrLoad:'Loading the image reader, first time only. This can take a moment.',
+    ocrRead:'Reading the image…',
+    ocrFail:'Could not read the image. Try a clearer shot, or paste the text instead.',
+    ocrOk:'Image read. Check the text before checking it.',
+    analyzing:'Checking links…',
+    copyHead:'Kashif check result',
+    examples:[
+      'Congratulations! You have been selected as a winner of a 50,000 prize. To receive it, pay a 350 shipping fee via gift card within 24 hours. Do not tell anyone.',
+      'Dear customer, your bank account has been suspended for unusual activity. To confirm your account enter your details here: http://vodafone.verify-secure-login.xyz/account/login immediately.',
+      'Work from home, no experience needed, daily income of 500. Message me on WhatsApp, and transfer a 100 deposit first.'
+    ]
+  }
+};
+
+function t(k){ var d=T[LANG]; return (d && d[k]!==undefined) ? d[k] : (T.ar[k]!==undefined?T.ar[k]:k); }
+function fill(s,o){ return String(s).replace(/\{(\w+)\}/g,function(_,k){return o[k]!==undefined?o[k]:'';}); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+var $ = function(id){ return document.getElementById(id); };
+var state = { last:null };
+
+function applyLang(){
+  var d = T[LANG];
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  $('langBtn').textContent = LANG==='ar' ? 'EN' : 'عربي';
+  $('brandName').textContent = d.brand;
+  $('h1').textContent = d.h1;
+  $('sub').textContent = d.sub;
+  $('lblMsg').textContent = d.lblMsg;
+  $('msg').placeholder = d.ph;
+  $('go').textContent = d.go;
+  $('example').textContent = d.example;
+  $('shot').textContent = d.shot;
+  $('clear').textContent = d.clear;
+  $('lblCh').textContent = d.lblCh;
+  $('privacyTxt').textContent = d.privacy;
+  $('footBrand').textContent = d.footBrand;
+  $('footNote').textContent = d.footNote;
+  var sel = $('channel');
+  for (var i=0;i<sel.options.length;i++){
+    var o = sel.options[i];
+    o.textContent = LANG==='ar' ? o.getAttribute('data-ar') : o.getAttribute('data-en');
+  }
+  if (state.last) render(state.last);
+}
+
+$('langBtn').addEventListener('click', function(){
+  LANG = LANG==='ar' ? 'en' : 'ar';
+  localStorage.setItem('kashif_lang', LANG);
+  applyLang();
+});
+
+var exIdx = 0;
+$('example').addEventListener('click', function(){
+  var arr = t('examples');
+  $('msg').value = arr[exIdx % arr.length];
+  exIdx++;
+  $('msg').focus();
+});
+$('clear').addEventListener('click', function(){
+  $('msg').value=''; state.last=null; $('result').classList.remove('show'); $('result').innerHTML='';
+});
+
+/* ---- OCR ---- */
+var tesseractReady = null;
+function loadTesseract(){
+  if (tesseractReady) return tesseractReady;
+  tesseractReady = new Promise(function(resolve,reject){
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload = function(){ resolve(window.Tesseract); };
+    s.onerror = function(){ reject(new Error('load')); };
+    document.head.appendChild(s);
+  });
+  return tesseractReady;
+}
+$('shot').addEventListener('click', function(){ $('file').click(); });
+$('file').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var prog = $('prog');
+  prog.classList.add('show');
+  prog.textContent = t('ocrLoad');
+  loadTesseract().then(function(TS){
+    prog.textContent = t('ocrRead');
+    return TS.recognize(f, 'ara+eng', {
+      logger: function(m){
+        if (m.status === 'recognizing text') {
+          prog.textContent = t('ocrRead') + ' ' + Math.round((m.progress||0)*100) + '%';
+        }
+      }
+    });
+  }).then(function(res){
+    var txt = (res && res.data && res.data.text || '').trim();
+    if (!txt) throw new Error('empty');
+    $('msg').value = txt;
+    prog.textContent = t('ocrOk');
+    setTimeout(function(){ prog.classList.remove('show'); }, 2500);
+  }).catch(function(){
+    prog.textContent = t('ocrFail');
+  });
+  e.target.value = '';
+});
+
+/* ---- run ---- */
+function run(){
+  var txt = $('msg').value.trim();
+  if (!txt){ $('msg').focus(); $('msg').placeholder = t('empty'); return; }
+  var btn = $('go');
+  btn.disabled = true;
+  var old = btn.textContent;
+  btn.textContent = t('goBusy');
+  $('result').classList.add('show');
+  $('result').innerHTML = '<div class="card"><div class="bar"><i style="width:35%;background:var(--brand)"></i></div><p class="hint">'+esc(t('analyzing'))+'</p></div>';
+
+  Kashif.analyze(txt, { fetch: window.fetch ? window.fetch.bind(window) : null })
+    .then(function(r){
+      state.last = r;
+      render(r, txt);
+      $('result').scrollIntoView({behavior:'smooth', block:'start'});
+    })
+    .catch(function(err){
+      $('result').innerHTML = '<div class="card"><p class="hint">'+esc(String(err && err.message || err))+'</p></div>';
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = old;
+    });
+}
+$('go').addEventListener('click', run);
+$('msg').addEventListener('keydown', function(e){
+  if ((e.ctrlKey||e.metaKey) && e.key === 'Enter') run();
+});
+
+function sevClass(w){ return w >= 14 ? 'sev-high' : (w >= 9 ? 'sev-med' : 'sev-low'); }
+
+function render(r, txt){
+  var out = [];
+  var lvl = r.level;
+  var gaugeColor = lvl==='veryHigh' ? 'var(--red)' : lvl==='high' ? '#E2622F' : lvl==='medium' ? '#D08A00' : 'var(--green)';
+
+  out.push('<div class="verdict lvl-'+lvl+'">');
+  out.push('<div class="vtop"><div class="gauge" style="border-color:'+gaugeColor+'"><b>'+r.score+'</b><span>/100</span></div>');
+  out.push('<div class="vtext"><h2>'+esc(t('lvl'+lvl.charAt(0).toUpperCase()+lvl.slice(1)))+'</h2>');
+  out.push('<p>'+esc(t('v'+lvl.charAt(0).toUpperCase()+lvl.slice(1)))+'</p>');
+  out.push('<span class="badge">'+esc(t('indicator'))+'</span></div></div>');
+  out.push('</div>');
+
+  if (r.textTooShort){
+    out.push('<div class="note">'+esc(t('tooShort'))+'</div>');
+  }
+
+  out.push('<h3 class="sec">'+esc(t('flags'))+' <span class="n">'+r.flags.length+'</span></h3>');
+  if (!r.flags.length){
+    out.push('<div class="card"><b>'+esc(t('noFlags'))+'</b><p class="hint">'+esc(t('noFlagsBody'))+'</p></div>');
+  } else {
+    out.push('<p class="hint" style="margin:0 0 8px">'+esc(t('flagsNote'))+'</p>');
+    r.flags.forEach(function(f){
+      out.push('<div class="flag '+sevClass(f.w)+'">');
+      out.push('<div class="ft"><span>'+esc(f.t[LANG]||f.t.ar)+'</span><span class="w">+'+f.w+'</span></div>');
+      out.push('<p class="why">'+esc(f.why[LANG]||f.why.ar)+'</p>');
+      if (f.evidence) out.push('<div class="ev">'+esc(f.evidence)+'</div>');
+      out.push('</div>');
+    });
+  }
+
+  if (r.links && r.links.length){
+    out.push('<h3 class="sec">'+esc(t('links'))+'</h3>');
+    r.links.forEach(function(l){
+      var bad = l.flags && l.flags.length;
+      out.push('<div class="lnk">');
+      out.push('<div class="h">'+esc(l.host)+'</div>');
+      out.push('<div class="meta">');
+      if (l.ageDays !== null && l.ageDays !== undefined){
+        out.push('<span class="pill '+(l.ageDays<90?'bad':'good')+'">'+esc(fill(t('ageDays'),{d:l.ageDays}))+'</span>');
+      } else {
+        out.push('<span class="pill">'+esc(t('ageUnknown'))+'</span>');
+      }
+      if (l.dnsOk === false || (l.flags||[]).indexOf('noDns')!==-1){
+        out.push('<span class="pill bad">'+esc(t('dnsNo'))+'</span>');
+      } else if (l.dnsOk === true){
+        out.push('<span class="pill good">'+esc(t('dnsYes'))+'</span>');
+      }
+      out.push('</div></div>');
+    });
+  } else {
+    out.push('<h3 class="sec">'+esc(t('links'))+'</h3><div class="card"><p class="hint" style="margin:0">'+esc(t('noLinks'))+'</p></div>');
+  }
+
+  var fixes = r.fixes && r.fixes.length ? r.fixes : ['slowDown'];
+  out.push('<h3 class="sec">'+esc(t('actions'))+'</h3><div class="todo">');
+  fixes.forEach(function(k,i){
+    var label = t('fix_'+k);
+    if (!label || label === 'fix_'+k) return;
+    out.push('<div class="it"><span class="mk">'+(i+1)+'</span><span>'+esc(label)+'</span></div>');
+  });
+  out.push('</div>');
+
+  out.push('<div class="row" style="margin-top:12px"><button class="ghost" id="copyBtn" type="button">'+esc(t('copy'))+'</button></div>');
+
+  out.push('<details class="expl"><summary>'+esc(t('expl'))+'</summary><p>'+esc(t('explBody'))+'</p></details>');
+
+  $('result').innerHTML = out.join('');
+  var cb = $('copyBtn');
+  if (cb) cb.addEventListener('click', function(){
+    var lines = [t('copyHead'), t('score')+': '+r.score+'/100 - '+t('lvl'+r.level.charAt(0).toUpperCase()+r.level.slice(1))];
+    r.flags.forEach(function(f){ lines.push('- '+(f.t[LANG]||f.t.ar)); });
+    if (r.links && r.links.length){
+      lines.push(t('links')+':');
+      r.links.forEach(function(l){ lines.push('- '+l.host+(l.ageDays!==null&&l.ageDays!==undefined?' ('+fill(t('ageDays'),{d:l.ageDays})+')':'')); });
+    }
+    lines.push('', t('footBrand')+' - kashif');
+    var s = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(s).then(function(){ cb.textContent = t('copied'); setTimeout(function(){cb.textContent=t('copy');},1800); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); cb.textContent = t('copied'); setTimeout(function(){cb.textContent=t('copy');},1800);}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+}
+
+applyLang();
+})();
+</script>
+</body>
+</html>
